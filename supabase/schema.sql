@@ -14,26 +14,26 @@ create table if not exists public.riyan_apps_submissions (
   version text check (version is null or char_length(version) <= 30),
   download_url text not null check (char_length(download_url) <= 500 and download_url like 'https://%'),
   icon_url text check (icon_url is null or (char_length(icon_url) <= 500 and icon_url like 'https://%')),
-  status text not null default 'pending' check (status in ('pending','approved','rejected'))
+  status text not null default 'published' check (status in ('published','removed'))
 );
 alter table public.riyan_apps_submissions enable row level security;
 revoke all on public.riyan_apps_submissions from anon, authenticated;
 grant insert on public.riyan_apps_submissions to anon;
 drop policy if exists "anon can submit pending app" on public.riyan_apps_submissions;
-create policy "anon can submit pending app" on public.riyan_apps_submissions
-  for insert to anon with check (status = 'pending');
+drop policy if exists "anon can publish app" on public.riyan_apps_submissions;
+create policy "anon can publish app" on public.riyan_apps_submissions
+  for insert to anon with check (status = 'published');
 create or replace view public.riyan_apps_public as
   select id, created_at, name, tagline, description, how_it_works, use_case,
          advantages, developer_name, category, platform, version,
          download_url, icon_url, status
   from public.riyan_apps_submissions
-  where status = 'approved';
+  where status = 'published';
 revoke all on public.riyan_apps_public from anon, authenticated;
 grant select on public.riyan_apps_public to anon, authenticated;
 select 'done' as result;
 
--- Moderation (owner only, run in Supabase SQL editor / dashboard):
---   select id, name, developer_name, contact_email, download_url, created_at
---     from public.riyan_apps_submissions where status = 'pending';
---   update public.riyan_apps_submissions set status = 'approved' where id = '<id>';
---   update public.riyan_apps_submissions set status = 'rejected' where id = '<id>';
+-- No approval step: anonymous inserts are published immediately.
+-- Takedown only (owner, run in Supabase SQL editor / dashboard) if a
+-- listing is abusive or illegal:
+--   update public.riyan_apps_submissions set status = 'removed' where id = '<id>';

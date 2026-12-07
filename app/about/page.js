@@ -35,9 +35,11 @@ export default function AboutPage() {
       </p>
       <h2>Publish your app</h2>
       <p>
-        Anyone can <Link href="/publish">publish an app</Link> for free.
-        Submissions are reviewed before they appear publicly, to keep spam
-        and harmful apps out. See the{" "}
+        Anyone can <Link href="/publish">publish an app</Link> for free, and
+        it appears publicly immediately — there is no approval step.
+        Publishers are responsible for their own apps; Riyan Apps does not
+        scan or endorse community apps, and abusive or illegal listings can
+        be removed by the owner. See the{" "}
         <Link href="/guidelines">publishing guidelines</Link>.
       </p>
     </main>

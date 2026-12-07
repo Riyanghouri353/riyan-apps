@@ -5,8 +5,8 @@
 Live site: https://riyan-apps.vercel.app
 
 Anyone can browse apps, read how each app works, what it is used for, and its
-advantages — and anyone can publish their own app for free. Submissions are
-reviewed before they appear publicly.
+advantages — and anyone can publish their own app for free. There is no
+approval step: a valid submission appears publicly immediately.
 
 ## Ownership and license
 
@@ -22,8 +22,9 @@ reviewed before they appear publicly.
 2. Fill in your app name, tagline, description, how it works, what it is used
    for, advantages, developer name, contact email, category, platform, and an
    https download/open link (no direct APK hosting).
-3. Submit. Your app starts as **pending** and appears publicly only after
-   approval by Riyan Ghouri. See the publishing guidelines on the site.
+3. Submit. Your app is **published immediately** — no approval step. You are
+   responsible for your app and its download link; Riyan Apps does not scan
+   or endorse community apps. See the publishing guidelines on the site.
 
 Developers can also propose changes to this repository with a pull request.
 
@@ -32,26 +33,23 @@ Developers can also propose changes to this repository with a pull request.
 - Submissions are stored in Supabase table `riyan_apps_submissions`
   (see `supabase/schema.sql`).
 - Row Level Security: anonymous users can only INSERT rows forced to
-  `status = 'pending'`, and can only SELECT approved rows through the
-  `riyan_apps_public` view (which never exposes contact emails).
-  No anonymous update/delete.
+  `status = 'published'` (live immediately), and can only SELECT published
+  rows through the `riyan_apps_public` view (which never exposes contact
+  emails). No anonymous update/delete, so nobody can edit or remove
+  someone else's app.
 - Database checks enforce https URLs, length limits, and category/platform
   allowlists.
 - Only the Supabase publishable/anon key is used in the client, via
   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
   No secret/service key exists in this codebase.
 
-### Approving submissions (owner)
+### Removing a listing (owner takedown only)
 
-In the Supabase dashboard SQL editor:
+There is no pre-approval. If a listing is abusive or illegal, the owner can
+take it down afterwards in the Supabase dashboard SQL editor:
 
 ```sql
-select id, name, developer_name, contact_email, download_url, created_at
-from public.riyan_apps_submissions where status = 'pending';
-
-update public.riyan_apps_submissions set status = 'approved' where id = '<id>';
--- or
-update public.riyan_apps_submissions set status = 'rejected' where id = '<id>';
+update public.riyan_apps_submissions set status = 'removed' where id = '<id>';
 ```
 
 ## Local development

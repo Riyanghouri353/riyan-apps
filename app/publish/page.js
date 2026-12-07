@@ -24,6 +24,7 @@ export default function PublishPage() {
     icon_url: "",
   });
   const [state, setState] = useState("idle");
+  const [publishedId, setPublishedId] = useState(null);
   const [error, setError] = useState("");
 
   function set(key, value) {
@@ -43,11 +44,12 @@ export default function PublishPage() {
     }
     setState("sending");
     try {
-      await submitApp({
+      const id = await submitApp({
         ...form,
         version: form.version || null,
         icon_url: form.icon_url || null,
       });
+      setPublishedId(id);
       setState("done");
     } catch (err) {
       setState("idle");
@@ -60,14 +62,18 @@ export default function PublishPage() {
   if (state === "done") {
     return (
       <main className="page prose">
-        <h1>App submitted for review</h1>
+        <h1>Your app is published</h1>
         <div className="success">
-          Thank you. Your app is now <strong>pending review</strong> by Riyan
-          Ghouri. It will appear publicly on Riyan Apps only after it is
-          approved. This review keeps spam and harmful apps out of the store.
+          Done — your app is <strong>live on Riyan Apps now</strong>. There is
+          no approval step. You are responsible for your app and its download
+          link; Riyan Apps does not scan or endorse community apps.
         </div>
         <p>
-          <Link href="/">Back to the store</Link>
+          {publishedId ? (
+            <Link href={`/community/${publishedId}`}>View your listing</Link>
+          ) : (
+            <Link href="/">View it in the store</Link>
+          )}
         </p>
       </main>
     );
@@ -83,10 +89,12 @@ export default function PublishPage() {
           files; link to your own https download page).
         </p>
         <div className="notice">
-          <strong>Honest review step:</strong> your submission goes to review
-          first and appears publicly only after approval by Riyan Ghouri.
-          Please read the <Link href="/guidelines">publishing guidelines</Link>{" "}
-          before submitting.
+          <strong>No approval step:</strong> your app appears publicly as
+          soon as you submit. You are responsible for your app; Riyan Apps
+          does not scan or endorse community apps, and abusive or illegal
+          listings can be removed by the owner. Please read the{" "}
+          <Link href="/guidelines">publishing guidelines</Link> before
+          submitting.
         </div>
         {!supabaseConfigured() && (
           <div className="error" style={{ marginTop: 16 }}>
@@ -182,7 +190,7 @@ export default function PublishPage() {
 
         {error && <div className="error">{error}</div>}
         <button className="primary-btn" type="submit" disabled={state === "sending"}>
-          {state === "sending" ? "Submitting…" : "Submit app for review"}
+          {state === "sending" ? "Publishing…" : "Publish my app"}
         </button>
       </form>
     </main>

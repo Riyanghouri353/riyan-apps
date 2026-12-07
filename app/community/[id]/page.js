@@ -2,7 +2,7 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { fetchApprovedApps } from "../../../lib/supabase";
+import { fetchPublishedApps } from "../../../lib/supabase";
 import { AppDetail } from "../../../components/Chrome";
 
 export default function CommunityAppPage({ params }) {
@@ -10,7 +10,7 @@ export default function CommunityAppPage({ params }) {
   const [app, setApp] = useState(undefined);
 
   useEffect(() => {
-    fetchApprovedApps().then((apps) =>
+    fetchPublishedApps().then((apps) =>
       setApp(apps.find((a) => a.communityId === id) || null)
     );
   }, [id]);
@@ -20,7 +20,7 @@ export default function CommunityAppPage({ params }) {
     return (
       <main className="page">
         <h1>App not found</h1>
-        <p>This community app is not published (yet).</p>
+        <p>This community app listing does not exist or was removed.</p>
         <Link href="/">Back to store</Link>
       </main>
     );

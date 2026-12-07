@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { SEEDED_APPS, CATEGORIES } from "../lib/apps";
-import { fetchApprovedApps } from "../lib/supabase";
+import { fetchPublishedApps } from "../lib/supabase";
 import { AppCard } from "../components/Chrome";
 
 export default function HomePage() {
@@ -12,7 +12,7 @@ export default function HomePage() {
   const [communityApps, setCommunityApps] = useState([]);
 
   useEffect(() => {
-    fetchApprovedApps().then(setCommunityApps);
+    fetchPublishedApps().then(setCommunityApps);
   }, []);
 
   const allApps = useMemo(
@@ -73,7 +73,7 @@ export default function HomePage() {
 
         <h2 className="section-title">Apps on Riyan Apps</h2>
         <p className="section-sub">
-          Apps built by Riyan Ghouri, plus approved community apps from other developers.
+          Apps built by Riyan Ghouri, plus community apps published by other developers.
         </p>
 
         {visible.length === 0 ? (

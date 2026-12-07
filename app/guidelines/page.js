@@ -7,9 +7,9 @@ export default function GuidelinesPage() {
     <main className="page prose">
       <h1>Publishing guidelines &amp; safety</h1>
       <p>
-        Riyan Apps is open to everyone, but every submission is reviewed by
-        Riyan Ghouri before it appears publicly. These rules keep the store
-        safe and useful.
+        Riyan Apps is open to everyone and there is no approval step: your
+        app appears publicly as soon as you publish it. That freedom comes
+        with responsibility — these rules still apply.
       </p>
       <h2>Your app must</h2>
       <ul>
@@ -26,13 +26,13 @@ export default function GuidelinesPage() {
         <li>Illegal content or apps that break the law where they are used.</li>
         <li>Direct APK file hosting on Riyan Apps — link to your own https page instead.</li>
       </ul>
-      <h2>Review and removal</h2>
+      <h2>Your responsibility, and removal</h2>
       <p>
-        Submissions start as <strong>pending</strong>. Approved apps appear
-        in the store; rejected apps never appear. Riyan Ghouri may remove any
-        listing at any time if it breaks these rules or becomes unsafe.
-        Approval is a listing check, not a guarantee — users should still
-        check an app before installing it.
+        Publishers are responsible for their apps and download links. Riyan
+        Apps does not scan, test, or endorse community apps, so users should
+        check an app carefully before installing it. Riyan Ghouri may remove
+        any listing at any time if it is abusive, illegal, unsafe, or breaks
+        these rules.
       </p>
       <p>
         Ready? <Link href="/publish">Publish your app</Link>.
