@@ -86,7 +86,9 @@ export default function PublishPage() {
         <p>
           Anyone can publish an app on Riyan Apps — free. Fill this form with
           your app&apos;s details and a download/open link (we do not host APK
-          files; link to your own https download page).
+          files; link to your own https download page). Developers can also
+          publish directly from code with the{" "}
+          <Link href="/docs/api">Publish API</Link> — no key needed.
         </p>
         <div className="notice">
           <strong>No approval step:</strong> your app appears publicly as

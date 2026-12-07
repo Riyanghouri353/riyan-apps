@@ -110,3 +110,8 @@ a { color: var(--green-2); }
   .app-card { flex-direction: column; }
   .card-link { margin-left: 0; }
 }
+
+.docs-code { background: #10231a; color: #eafff3; padding: 16px; border-radius: 14px; overflow-x: auto; font-size: .88rem; line-height: 1.5; }
+.docs-table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+.docs-table th, .docs-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.docs-table th { background: #dff5e9; }

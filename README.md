@@ -28,6 +28,35 @@ approval step: a valid submission appears publicly immediately.
 
 Developers can also propose changes to this repository with a pull request.
 
+## Publish API
+
+Publish directly from code — no API key, no manual upload, live immediately:
+
+```bash
+curl -X POST https://riyan-apps.vercel.app/api/apps \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "My App",
+    "tagline": "One clear line about my app",
+    "description": "What my app is, in plain words, at least twenty characters.",
+    "how_it_works": "Open the app, tap start, and it does the job step by step.",
+    "use_case": "For people who need this job done quickly every day.",
+    "advantages": "Free, fast, works offline, and no account needed.",
+    "developer_name": "Your Name",
+    "contact_email": "you@example.com",
+    "category": "Tools",
+    "platform": "Android",
+    "version": "1.0.0",
+    "download_url": "https://your-site.example/download"
+  }'
+```
+
+Success returns HTTP 201 with `id`, `status: "published"`, and
+`listing_url`. Invalid fields return HTTP 400 with per-field messages.
+`GET /api/apps` returns public listings (never contact emails).
+Full docs with JavaScript and Python examples:
+https://riyan-apps.vercel.app/docs/api
+
 ## How publishing works (technical)
 
 - Submissions are stored in Supabase table `riyan_apps_submissions`

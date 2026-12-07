@@ -13,6 +13,7 @@ export function Header() {
       <nav className="main-nav">
         <Link href="/">Store</Link>
         <Link href="/publish" className="nav-cta">Publish your app</Link>
+        <Link href="/docs/api">API</Link>
         <Link href="/guidelines">Guidelines</Link>
         <Link href="/about">About</Link>
       </nav>
@@ -30,6 +31,7 @@ export function Footer() {
       </div>
       <div className="footer-links">
         <Link href="/publish">Publish your app</Link>
+        <Link href="/docs/api">Publish API docs</Link>
         <Link href="/guidelines">Publishing guidelines</Link>
         <Link href="/about">About &amp; open source</Link>
         <a href="https://github.com/Riyanghouri353/riyan-apps" target="_blank" rel="noreferrer">
